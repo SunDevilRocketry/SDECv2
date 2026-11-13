@@ -64,81 +64,27 @@ class SensorSentry:
         self.sensors.append(sensor)
         self.size += sensor.size
 
-    # NOTE: Currently unsupported by v2.6.0 of Flight Computer Firmware
-    def poll(self, 
-             serial_connection: SerialObj,
-             timeout: int | None=None,
-             count: int | None=None
-             ) -> Generator[Dict[Sensor, float | int | None], None, None]:
-        """
-        Poll the sensors and yield their data.
+    def poll(self,
+            serial_connection: SerialObj,
+            sensors: list[str]
+        ):
+    
+        try:
+            while True:
+                # Call dump function + dictionary creation
+                serial_connection.reset_input_buffer()
+                serial_connection.reset_output_buffer()
+                poll_dump = self.dump(serial_connection)
+                filtered_dump = {}
 
-        Args:
-            serial_connection (SerialObj): Serial connection to the Flight Computer.
-            timeout (int | None): Timeout for polling.
-            count (int | None): Number of polls to perform.
-
-        Yields:
-            Generator[Dict[Sensor, float | int | None], None, None]: Sensor data for each poll.
-        """
-        # Verify sentry has configured sensors
-        if len(self.sensors) == 0: 
-            print("Sentry has no sensors")
-            return None
-        
-        # Sensor opcode
-        serial_connection.send(b"\x03")
-
-        # Poll subcommand code 
-        serial_connection.send(b"\x02")
-
-        # Tell the controller how many sensors to use 
-        num_sensors = len(self.sensors)
-        serial_connection.send(num_sensors.to_bytes(1, "big"))
-
-        # Send all the sensor poll codes
-        for sensor in self.sensors:
-            serial_connection.send(sensor.poll_code)
-
-        # Start poll code 
-        serial_connection.send(b"\xF3")
-
-        # Polling loop
-        start = time.time()
-        poll_count = 0
-        while timeout or count:
-            # Request poll code
-            serial_connection.send(b"\x51")
-
-            # Read and convert the sensor bytes
-            data_bytes = serial_connection.read(self.size)
-            sensor_poll = {}
-            offset = 0
-            for sensor in self.sensors:
-                sensor_data_bytes = data_bytes[offset:offset + sensor.size]
-                converted_number = process_data_bytes(sensor_data_bytes, sensor.data_type, sensor.convert_data)
-                sensor_poll[sensor] = converted_number
-                offset += sensor.size
-            
-            yield sensor_poll
-
-            poll_count += 1
-
-            if timeout and time.time() - start >= timeout:
-                # Stop poll code
-                serial_connection.send(b"\x74")
-                return
-
-            if count and poll_count >= count:
-                # Stop poll code
-                serial_connection.send(b"\x74")
-                return
-
-            # Wait poll code
-            serial_connection.send(b"\x44") 
-            time.sleep(0.2)
-            # Resume poll code
-            serial_connection.send(b"\xEF")
+                # Put given sensors in dictonary 
+                for sensor, reading in poll_dump.items():
+                    if sensor.name in sensors or sensor.short_name in sensors:
+                        filtered_dump[sensor] = reading
+                yield filtered_dump
+                time.sleep(0.3)
+        except KeyboardInterrupt:
+            return
 
     def dump(self, serial_connection: SerialObj) -> Dict[Sensor, float | int | None]:
         """
