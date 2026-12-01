@@ -64,17 +64,17 @@ def appa_data_bitmask() -> DataBitmask:
             name="conv",
             value=Toggle.ENABLED,
             sensors=[
-                BaseSensor("accXconv", "Pre-converted Accel X", 4, float, "m/s/s"),
-                BaseSensor("accYconv", "Pre-converted Accel Y", 4, float, "m/s/s"),
-                BaseSensor("accZconv", "Pre-converted Accel Z", 4, float, "m/s/s"),
+                BaseSensor("accXconv", "Accel X", 4, float, "m/s/s"),
+                BaseSensor("accYconv", "Accel Y", 4, float, "m/s/s"),
+                BaseSensor("accZconv", "Accel Z", 4, float, "m/s/s"),
                 
-                BaseSensor("gyroXconv", "Pre-converted Gyro X", 4, float, "deg/s"),
-                BaseSensor("gyroYconv", "Pre-converted Gyro Y", 4, float, "deg/s"),
-                BaseSensor("gyroZconv", "Pre-converted Gyro Z", 4, float, "deg/s"),
+                BaseSensor("gyroXconv", "Gyro X", 4, float, "deg/s"),
+                BaseSensor("gyroYconv", "Gyro Y", 4, float, "deg/s"),
+                BaseSensor("gyroZconv", "Gyro Z", 4, float, "deg/s"),
 
-                BaseSensor("magXconv", "Pre-converted Magnetometer X", 4, float, "µT"),
-                BaseSensor("magYconv", "Pre-converted Magnetometer Y", 4, float, "µT"),
-                BaseSensor("magZconv", "Pre-converted Magnetometer Z", 4, float, "µT"),
+                BaseSensor("magXconv", "Magnetometer X", 4, float, "µT"),
+                BaseSensor("magYconv", "Magnetometer Y", 4, float, "µT"),
+                BaseSensor("magZconv", "Magnetometer Z", 4, float, "µT"),
 
                 BaseSensor("pressure", "Barometric Pressure", 4, float, "kPa"),
                 BaseSensor("temp", "Barometric Temperature", 4, float, "C")
@@ -84,10 +84,10 @@ def appa_data_bitmask() -> DataBitmask:
             name="state_estim",
             value=Toggle.ENABLED,
             sensors=[
-                BaseSensor("quat_w", "Unit Quaternion W", 4, float, ""),
-                BaseSensor("quat_x", "Unit Quaternion X", 4, float, ""),
-                BaseSensor("quat_y", "Unit Quaternion Y", 4, float, ""),
-                BaseSensor("quat_z", "Unit Quaternion Z", 4, float, ""),
+                BaseSensor("quat_w", "Quat W", 4, float, ""),
+                BaseSensor("quat_x", "Quat X", 4, float, ""),
+                BaseSensor("quat_y", "Quat Y", 4, float, ""),
+                BaseSensor("quat_z", "Quat Z", 4, float, ""),
                 BaseSensor("roll_rate", "Roll Body Rate", 4, float, "deg/s"),
                 
                 BaseSensor("velo", "Velocity", 4, float, "m/s"),
