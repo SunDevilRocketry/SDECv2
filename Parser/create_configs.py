@@ -84,10 +84,10 @@ def appa_data_bitmask() -> DataBitmask:
             name="state_estim",
             value=Toggle.ENABLED,
             sensors=[
-                BaseSensor("quat_w", "Unit Quaternion W", 4, float, ""),
-                BaseSensor("quat_x", "Unit Quaternion X", 4, float, ""),
-                BaseSensor("quat_y", "Unit Quaternion Y", 4, float, ""),
-                BaseSensor("quat_z", "Unit Quaternion Z", 4, float, ""),
+                BaseSensor("quat_w", "Quat W", 4, float, ""),
+                BaseSensor("quat_x", "Quat X", 4, float, ""),
+                BaseSensor("quat_y", "Quat Y", 4, float, ""),
+                BaseSensor("quat_z", "Quat Z", 4, float, ""),
                 BaseSensor("roll_rate", "Roll Body Rate", 4, float, "deg/s"),
                 
                 BaseSensor("velo", "Velocity", 4, float, "m/s"),
